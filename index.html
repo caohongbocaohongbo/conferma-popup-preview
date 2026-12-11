@@ -142,10 +142,10 @@ body:has(> #cc-landing-page[open]) > .app-view { overflow-x:clip; }
 .cc-direct-inner { flex:1; display:grid; grid-template-columns:minmax(154px,.34fr) minmax(0,1fr); padding:25px 28px 24px; gap:27px; }
 .cc-direct-summary { border-right:1px solid #e1ecea; padding-right:27px; }
 .cc-direct-summary > div+div { border-top:1px solid #e1ecea; margin-top:23px; padding-top:20px; }
-.cc-direct-summary .cc-tag { margin-bottom:7px; }
+.cc-direct-summary .cc-tag { max-width:100%; margin-bottom:7px; white-space:normal; text-wrap:balance; }
 .cc-direct-summary .cc-tag-settlement { border-color:#e5afaa; background:#fae8e6; color:#a94a49; }
 .cc-direct-summary strong { display:block; color:#143b3b; font-size:clamp(33px,2.7vw,51px); font-weight:850; line-height:1.12; letter-spacing:-.035em; }
-.cc-direct-summary .cc-no-vcc { color:#143b3b; font-size:clamp(20px,1.66vw,32px); line-height:1.25; }
+.cc-direct-summary h3 { color:#143b3b; font-size:clamp(20px,1.66vw,32px); line-height:1.25; }
 .cc-direct-summary p { margin-top:5px!important; color:#4b6661; font-size:14px; line-height:1.5; }
 .cc-new-compare h2 { font-size:22px; line-height:1.4; margin-bottom:15px!important; }
 .cc-compare-items { display:grid; gap:13px; }
@@ -183,9 +183,6 @@ body:has(> #cc-landing-page[open]) > .app-view { overflow-x:clip; }
 #cc-landing-page > .cc-new-toast { position:absolute; max-width:calc(100% - 32px); }
 .cc-new-toast { position:fixed; bottom:calc(var(--bar-bottom,76px) + 15px); left:50%; translate:-50% 0; z-index:10000; padding:11px 16px; width:max-content; max-width:calc(100vw - 32px); border-radius:9px; background:#102b28; color:white; font:600 13px/1.45 system-ui,sans-serif; pointer-events:none; }
 
-@media (min-width:1151px) {
-  .cc-direct-summary .cc-no-vcc { white-space:nowrap; }
-}
 @media (max-width:1150px) {
   .cc-vcc,.cc-direct-inner { padding-inline:21px; }
   .cc-direct-inner { gap:18px; }
@@ -217,12 +214,12 @@ body:has(> #cc-landing-page[open]) > .app-view { overflow-x:clip; }
   .cc-site-nav { gap:0; }
   .cc-site-nav a { font-size:12px; padding-inline:6px; }
   .cc-direct-inner { grid-template-columns:1fr; gap:16px; padding:16px; }
-  .cc-direct-summary { display:flex; align-items:flex-start; gap:13px; padding:0 0 15px; border-right:0; border-bottom:1px solid var(--line); }
-  .cc-direct-summary > div { flex:1; min-width:0; }
-  .cc-direct-summary > div+div { margin:0; padding:0; border:0; }
-  .cc-direct-summary .cc-no-vcc,.cc-direct-summary strong { font-size:clamp(17px,4.6vw,29px); }
+  .cc-direct-summary { padding:0 0 15px; border-right:0; border-bottom:1px solid var(--line); }
+  .cc-direct-summary > div+div { margin-top:14px; padding-top:14px; }
+  .cc-direct-summary h3 { font-size:clamp(20px,4.6vw,29px); }
+  .cc-direct-summary strong { font-size:clamp(24px,5vw,33px); }
   .cc-direct-summary p { font-size:12px; }
-  .cc-direct-summary .cc-tag { max-width:100%; padding:3px 5px; font-size:11px; white-space:normal; text-wrap:balance; }
+  .cc-direct-summary .cc-tag { padding:3px 5px; font-size:11px; }
   .cc-vcc { padding:19px 16px; }
   .cc-new-flow { padding:18px 15px; }
   .cc-section-heading h2 { font-size:19px; }
@@ -912,9 +909,20 @@ body:has(> #cc-landing-page[open]) > .app-view { overflow-x:clip; }
           <div class="cc-direct-top"><b>直连渠道</b><span>订单通 · Conferma 入境商旅合作</span></div>
           <div class="cc-direct-inner">
             <div class="cc-direct-summary">
-              <div><strong>400+</strong><p>Conferma 全球差旅合作伙伴</p></div>
-              <div><span class="cc-tag cc-tag-settlement">人民币结算到账</span><h3 class="cc-no-vcc">免刷 VCC</h3><p>人民币对公到账</p></div>
-              <div><span class="cc-tag">费用说明</span><strong>5%</strong><p>透明服务费</p></div>
+              <div>
+                <span class="cc-tag cc-tag-settlement">人民币结算到账</span>
+                <h3>酒店免刷 VCC</h3>
+                <p>红色加力支付至酒店对公账户</p>
+              </div>
+              <div>
+                <span class="cc-tag">费用说明 · 结算时扣除</span>
+                <h3>5%服务费</h3>
+                <p>服务费含入境引流、技术通道、订单处理、跨境结算、汇率等入境订单保障服务</p>
+              </div>
+              <div>
+                <strong>400+</strong>
+                <p>Conferma 全球差旅合作伙伴</p>
+              </div>
             </div>
             <div class="cc-direct-benefits">
               <h2>直连渠道优势</h2>
